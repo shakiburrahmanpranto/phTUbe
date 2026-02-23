@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/daisyui@5"
+      rel="stylesheet"
+      type="text/css"
+    />
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class>
+      <nav class="w-11/12 mx-auto py-2 justify-between flex border-b">
+        <div class="logo w-[120px]">
+          <img
+            class="w-[120px] py-2.5"
+            src="design/Logo.png"
+            alt=""
+            srcset=""
+          />
+        </div>
+        <div class="search">
+      
+            <label class="input">
+               <input id="search_input" type="search" required placeholder="Search" />
+  <svg class="h-[1em] opacity-50" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <g
+      stroke-linejoin="round"
+      stroke-linecap="round"
+      stroke-width="2.5"
+      fill="none"
+      stroke="currentColor"
+    >
+      <circle cx="11" cy="11" r="8"></circle>
+      <path d="m21 21-4.3-4.3"></path>
+    </g>
+  </svg>
+ 
+</label>
+         
+        </div>
+        <div class="btn_Sort">
+          <input type="radio" aria-label="Sort" class="btn" />
+        </div>
+ 
+    </header>
+     </nav>  
+      <nav id="categories" class="py-3 gap-3 flex justify-center border-b"></nav>
+
+      <main>
+<!--modal section-->
+<!-- Open the modal using ID.showModal() method -->
+<button id="showModalData" class="btn hidden" onclick="customModal.showModal()"></button>
+<dialog id="customModal" class="modal modal-bottom sm:modal-middle">
+  <div class="modal-box">
+<div id="modal_content">
+
+</div>
+    <div class="modal-action">
+      <form method="dialog">
+        <!-- if there is a button in form, it will close the modal -->
+        <button class="btn">Close</button>
+      </form>
+    </div>
+  </div>
+</dialog>
+<!--modal section-->
+
+
+<section id="videos" class="w-11/12 mx-auto grid grid-cols-1 md:grid-cols-2
+lg:grid-cols-4 gap-4 py-10"></section>
+
+      </main>
+    <!--- scripts-->
+    <script src="script/video.js"></script>
+    <!--- scripts-->
+  </body>
+</html>
