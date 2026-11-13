@@ -1,84 +1,160 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
+
+    <title>PheroTube - Explore Videos</title>
+
+    <link rel="stylesheet" href="./style.css" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
     <link
-      href="https://cdn.jsdelivr.net/npm/daisyui@5"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
-      type="text/css"
     />
-    <link rel="stylesheet" href="style.css">
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 
-    <link rel="stylesheet" href="style.css" />
+    <script src="./config.js" defer></script>
+    <script src="./script/video.js" defer></script>
   </head>
+
   <body>
-    <header class>
-      <nav class="w-11/12 mx-auto py-2 justify-between flex border-b">
-        <div class="logo w-[120px]">
-          <img
-            class="w-[120px] py-2.5"
-            src="design/Logo.png"
-            alt=""
-            srcset=""
+    <!-- Navbar -->
+    <header class="header">
+      <div class="header-container">
+        <a href="#" class="logo">
+          <span class="logo-icon">▶</span>
+          <span>Phero<span class="logo-highlight">Tube</span></span>
+        </a>
+
+        <div class="search-container">
+          <input
+            type="search"
+            id="search-input"
+            placeholder="Search songs, movies, tutorials..."
           />
+
+          <button id="search-btn" aria-label="Search">🔍</button>
         </div>
-        <div class="search">
-      
-            <label class="input">
-               <input id="search_input" type="search" required placeholder="Search" />
-  <svg class="h-[1em] opacity-50" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-    <g
-      stroke-linejoin="round"
-      stroke-linecap="round"
-      stroke-width="2.5"
-      fill="none"
-      stroke="currentColor"
-    >
-      <circle cx="11" cy="11" r="8"></circle>
-      <path d="m21 21-4.3-4.3"></path>
-    </g>
-  </svg>
- 
-</label>
-         
-        </div>
-        <div class="btn_Sort">
-          <input type="radio" aria-label="Sort" class="btn" />
-        </div>
- 
+
+        <button class="sign-in-btn">Explore</button>
+      </div>
     </header>
-     </nav>  
-      <nav id="categories" class="py-3 gap-3 flex justify-center border-b"></nav>
 
-      <main>
-<!--modal section-->
-<!-- Open the modal using ID.showModal() method -->
-<button id="showModalData" class="btn hidden" onclick="customModal.showModal()"></button>
-<dialog id="customModal" class="modal modal-bottom sm:modal-middle">
-  <div class="modal-box">
-<div id="modal_content">
+    <main>
+      <!-- Hero -->
+      <section class="hero">
+        <div class="hero-content">
+          <span class="hero-label">YOUR WORLD OF VIDEOS</span>
 
-</div>
-    <div class="modal-action">
-      <form method="dialog">
-        <!-- if there is a button in form, it will close the modal -->
-        <button class="btn">Close</button>
-      </form>
-    </div>
-  </div>
-</dialog>
-<!--modal section-->
+          <h1>
+            Discover videos.<br />
+            <span>Explore everything.</span>
+          </h1>
 
+          <p>
+            From music and entertainment to education and technology, discover
+            videos from around the world.
+          </p>
 
-<section id="videos" class="w-11/12 mx-auto grid grid-cols-1 md:grid-cols-2
-lg:grid-cols-4 gap-4 py-10"></section>
+          <a href="#results-section" class="hero-btn"> Start exploring → </a>
+        </div>
 
-      </main>
-    <!--- scripts-->
-    <script src="script/video.js"></script>
-    <!--- scripts-->
+        <div class="hero-decoration">
+          <div class="hero-play">▶</div>
+        </div>
+      </section>
+
+      <!-- Search Suggestions -->
+      <section class="trending-section">
+        <div class="section-heading">
+          <div>
+            <span class="section-label">DISCOVER SOMETHING NEW</span>
+            <h2>Explore categories</h2>
+          </div>
+        </div>
+
+        <div class="search-suggestions">
+          <button class="suggestion active" data-query="Trending music">
+            🎵 Music
+          </button>
+
+          <button class="suggestion" data-query="Programming tutorials">
+            💻 Programming
+          </button>
+
+          <button class="suggestion" data-query="Gaming videos">
+            🎮 Gaming
+          </button>
+
+          <button class="suggestion" data-query="Movie trailers">
+            🎬 Movies
+          </button>
+
+          <button class="suggestion" data-query="Sports highlights">
+            ⚽ Sports
+          </button>
+
+          <button class="suggestion" data-query="Technology reviews">
+            📱 Technology
+          </button>
+
+          <button class="suggestion" data-query="Educational videos">
+            📚 Education
+          </button>
+        </div>
+      </section>
+
+      <!-- Results -->
+      <section id="results-section" class="videos-section">
+        <div class="results-heading">
+          <div>
+            <span class="section-label">VIDEO LIBRARY</span>
+            <h2 id="results-title">Discover videos</h2>
+          </div>
+
+          <span id="video-count"></span>
+        </div>
+
+        <div id="videos-container" class="videos-container">
+          <div class="empty-state">
+            <div class="empty-icon">▶</div>
+            <h3>What do you want to watch?</h3>
+            <p>Search for any video, song, tutorial, or creator.</p>
+          </div>
+        </div>
+
+        <button id="load-more-btn" class="load-more-btn hidden">
+          Load more videos
+        </button>
+      </section>
+    </main>
+
+    <!-- Video Player Modal -->
+    <dialog id="video-modal" class="video-modal">
+      <div class="modal-header">
+        <h2>Now playing</h2>
+
+        <button id="close-modal" class="close-modal">&times;</button>
+      </div>
+
+      <div id="modal-content" class="modal-content"></div>
+    </dialog>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-content">
+        <a href="#" class="logo footer-logo">
+          <span class="logo-icon">▶</span>
+          <span>Phero<span class="logo-highlight">Tube</span></span>
+        </a>
+
+        <p>Discover the world through videos. Search, explore and enjoy.</p>
+
+        <span>© 2026 PheroTube. All rights reserved.</span>
+      </div>
+    </footer>
   </body>
 </html>
